@@ -1,0 +1,34 @@
+{
+  "network": "testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "generatedAt": "2026-12-20T15:16:45.947Z",
+  "sender": "GBKMJWUDIUFF3LOVL7GQ6IW7W33BQXKIF3SHYSMXCFSS2CBPUMKEAFH2",
+  "recipient": "GDZ6JSGZZMM3DUC3TQ7UCETUQ2EVALJ37BQBW4W32W4ICRUI6HZUTXKQ",
+  "vouchers": [
+    {
+      "code": "DEMO-A",
+      "amountXlm": "5",
+      "balanceId": "0000000029203a2c3939a35d14b99c79df88cdefdc0950704eff13d10857321b240f6613",
+      "unlockAt": 1797779786,
+      "expiresAt": 1797783376,
+      "createTxHash": "5112c9ebd44d89bebfb79dcc637c824ac2e9dda1dc8986689d669eead2487407",
+      "createTxLink": "https://stellar.expert/explorer/testnet/tx/5112c9ebd44d89bebfb79dcc637c824ac2e9dda1dc8986689d669eead2487407",
+      "outcome": "claimed-by-recipient",
+      "outcomeTxHash": "d8f28734f70c0527978b31f7fd0ea13d8fc24eb996e3609c7a3533c7baa9e3a2",
+      "outcomeTxLink": "https://stellar.expert/explorer/testnet/tx/d8f28734f70c0527978b31f7fd0ea13d8fc24eb996e3609c7a3533c7baa9e3a2"
+    },
+    {
+      "code": "DEMO-B",
+      "amountXlm": "3",
+      "balanceId": "00000000b7799a6686921933c0a3aa1ec1248be04fd85fab7bf9b8a188e88e1062b047b2",
+      "unlockAt": 1797779786,
+      "expiresAt": 1797779801,
+      "createTxHash": "9e92046522bfc51ebf4ebed3eff11a76fd28747c72b95c3ec578339d4a7641bb",
+      "createTxLink": "https://stellar.expert/explorer/testnet/tx/9e92046522bfc51ebf4ebed3eff11a76fd28747c72b95c3ec578339d4a7641bb",
+      "outcome": "reclaimed-by-sender-after-expiry",
+      "outcomeTxHash": "8da4b2c0fd8523a01d93f1677ec50d0baec7d81f3a7c0da2397385ee57e67ddc",
+      "outcomeTxLink": "https://stellar.expert/explorer/testnet/tx/8da4b2c0fd8523a01d93f1677ec50d0baec7d81f3a7c0da2397385ee57e67ddc"
+    }
+  ],
+  "note": "Throwaway testnet accounts. No secret keys are stored in this file."
+}

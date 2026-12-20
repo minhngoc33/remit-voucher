@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemitVoucher — Stellar testnet demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; line-height: 1.55; color: #14202e; }
+  h1 { margin-bottom: .2rem; } .sub { color: #4a5a6a; margin-top: 0; }
+  .card { border: 1px solid #d5dee7; border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  code { word-break: break-all; background: #f2f5f8; padding: .1rem .3rem; border-radius: 4px; font-size: .85em; }
+  .badge { display: inline-block; background: #e6f4ea; color: #14632e; border-radius: 999px; padding: .1rem .6rem; font-size: .85em; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>RemitVoucher</h1>
+<p class="sub">Family remittance vouchers on Stellar, enforced by native Claimable Balance time predicates. Testnet demo — no real money.</p>
+
+<div class="card">
+  <h2>How a voucher works</h2>
+  <ol>
+    <li><strong>Sender</strong> locks XLM in a Claimable Balance with memo <code>RV-&lt;code&gt;</code>.</li>
+    <li><strong>Recipient</strong> may claim only inside the window <em>[unlock time, expiry time)</em>.</li>
+    <li>If nobody claims before expiry, the <strong>sender</strong> — and only the sender — may reclaim.</li>
+  </ol>
+  <p>The ledger enforces the window; there is no custodian and no custom contract to trust.</p>
+</div>
+
+<div id="evidence"><p>Loading on-chain evidence from <code>deployment.json</code>…</p></div>
+
+<script>
+fetch("deployment.json").then(r => r.json()).then(d => {
+  const el = document.getElementById("evidence");
+  const when = s => new Date(s * 1000).toLocaleString();
+  el.innerHTML = `<div class="card"><h2>Live testnet evidence</h2>
+    <p>Generated ${d.generatedAt}<br>Sender <code>${d.sender}</code><br>Recipient <code>${d.recipient}</code></p></div>` +
+    d.vouchers.map(v => `<div class="card">
+      <h3>Voucher ${v.code} — ${v.amountXlm} XLM <span class="badge">${v.outcome}</span></h3>
+      <p>Balance ID <code>${v.balanceId}</code><br>
+      Claim window: ${when(v.unlockAt)} → ${when(v.expiresAt)}<br>
+      Create tx: <a href="${v.createTxLink}">${v.createTxHash.slice(0,16)}…</a><br>
+      Outcome tx: <a href="${v.outcomeTxLink}">${v.outcomeTxHash.slice(0,16)}…</a></p>
+    </div>`).join("");
+}).catch(e => {
+  document.getElementById("evidence").innerHTML =
+    "<p>No deployment.json yet. Run <code>npm run demo</code> first, then reload.</p>";
+});
+</script>
+</body>
+</html>

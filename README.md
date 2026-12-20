@@ -82,11 +82,17 @@ the create + claim/reclaim transaction hashes with stellar.expert testnet
 links. There is no Soroban contract ID because RemitVoucher deliberately uses
 Stellar's native Claimable Balances instead of a custom contract.
 
-> Status at packaging time: the unit tests pass. The first live demo run in
-> the build environment timed out while calling Friendbot (60s timeout,
-> before any voucher transaction was submitted), so no tx hashes are claimed
-> here yet. Re-running `npm run demo` with testnet access generates the real
-> evidence file; do not trust any hash that is not in `deployment.json`.
+Live testnet run on 2026-12-20 (see `deployment.json` for balance IDs and
+public keys):
+
+| Voucher | Step | Transaction |
+|---------|------|-------------|
+| DEMO-A (5 XLM) | Create | [`5112c9eb…487407`](https://stellar.expert/explorer/testnet/tx/5112c9ebd44d89bebfb79dcc637c824ac2e9dda1dc8986689d669eead2487407) |
+| DEMO-A (5 XLM) | Claimed by recipient | [`d8f28734…a9e3a2`](https://stellar.expert/explorer/testnet/tx/d8f28734f70c0527978b31f7fd0ea13d8fc24eb996e3609c7a3533c7baa9e3a2) |
+| DEMO-B (3 XLM) | Create | [`9e920465…641bb`](https://stellar.expert/explorer/testnet/tx/9e92046522bfc51ebf4ebed3eff11a76fd28747c72b95c3ec578339d4a7641bb) |
+| DEMO-B (3 XLM) | Reclaimed by sender after expiry | [`8da4b2c0…e67ddc`](https://stellar.expert/explorer/testnet/tx/8da4b2c0fd8523a01d93f1677ec50d0baec7d81f3a7c0da2397385ee57e67ddc) |
+
+Unit tests: 7/7 pass (`npm test`, offline).
 
 ## Honest limitations
 

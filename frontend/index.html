@@ -27,6 +27,16 @@
   <p>The ledger enforces the window; there is no custodian and no custom contract to trust.</p>
 </div>
 
+<div class="card">
+  <h2>Check a voucher live</h2>
+  <p>Paste a Claimable Balance ID to read its current state directly from Horizon testnet. A claimed or reclaimed voucher no longer exists on the ledger, so Horizon returns “not found” — that is the expected end state for DEMO-A and DEMO-B below.</p>
+  <form id="check-form">
+    <input id="balance-id" size="72" placeholder="00000000…" autocomplete="off" spellcheck="false" style="max-width:100%;padding:.5rem">
+    <button type="submit" style="padding:.5rem 1rem">Check on Horizon</button>
+  </form>
+  <p id="check-result" aria-live="polite"></p>
+</div>
+
 <div id="evidence"><p>Loading on-chain evidence from <code>deployment.json</code>…</p></div>
 
 <script>
@@ -45,6 +55,24 @@ fetch("deployment.json").then(r => r.json()).then(d => {
 }).catch(e => {
   document.getElementById("evidence").innerHTML =
     "<p>No deployment.json yet. Run <code>npm run demo</code> first, then reload.</p>";
+});
+</script>
+<script>
+document.getElementById("check-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const out = document.getElementById("check-result");
+  const id = document.getElementById("balance-id").value.trim().toLowerCase();
+  if (!/^[0-9a-f]{72}$/.test(id)) { out.textContent = "That is not a 72-character hex Claimable Balance ID."; return; }
+  out.textContent = "Checking Horizon testnet…";
+  try {
+    const r = await fetch("https://horizon-testnet.stellar.org/claimable_balances/" + id);
+    if (r.status === 404) { out.textContent = "Not found on Horizon testnet: this voucher has already been claimed/reclaimed, or the ID is wrong."; return; }
+    if (!r.ok) { out.textContent = "Horizon returned HTTP " + r.status + ". Try again shortly."; return; }
+    const b = await r.json();
+    const claimants = (b.claimants || []).map(c => c.destination).join(", ");
+    out.textContent = "Still unclaimed: " + b.amount + " " + (b.asset === "native" ? "XLM" : b.asset) +
+      ", sponsor " + b.sponsor + ", claimants: " + claimants + ".";
+  } catch { out.textContent = "Could not reach Horizon testnet from this browser."; }
 });
 </script>
 </body>
